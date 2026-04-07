@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Library Management System</title>
+    <meta name="description" content="A modern frontend Library Management System">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app" class="app-container">
+
+        <!-- Navigation -->
+        <header class="main-header glassmorphism">
+            <div class="logo">
+                <h1><span class="highlight">Lumina</span>Library</h1>
+            </div>
+            <nav id="nav-actions" class="hidden">
+                <span id="user-greeting" class="user-greeting"></span>
+                <button id="btn-logout" class="btn btn-outline">Logout</button>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- ====== VIEW: LANDING DUAL CHOICE ====== -->
+            <section id="view-landing" class="view section-fade-in">
+                <div class="landing-container">
+                    <div class="text-center mb-loose">
+                        <h2>Welcome to Lumina</h2>
+                        <p class="subtitle">Select your access portal</p>
+                    </div>
+                    <div class="portal-cards">
+                        <div class="card interactive-card" id="card-admin">
+                            <div class="card-icon">👨‍💼</div>
+                            <h3>Admin Portal</h3>
+                            <p>Manage books, track borrowers, and oversee library operations.</p>
+                            <button class="btn btn-primary" onclick="app.navigate('admin-login')">Enter as
+                                Admin</button>
+                        </div>
+                        <div class="card interactive-card" id="card-user">
+                            <div class="card-icon">📚</div>
+                            <h3>User Portal</h3>
+                            <p>Browse our catalog, borrow books, and manage your deadlines.</p>
+                            <button class="btn btn-primary" onclick="app.navigate('user-auth')">Enter as User</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== VIEW: ADMIN LOGIN ====== -->
+            <section id="view-admin-login" class="view hidden section-fade-in">
+                <div class="auth-container glassmorphism">
+                    <button class="btn-back" onclick="app.navigate('landing')">← Back</button>
+                    <h2>Admin Login</h2>
+                    <p class="subtitle mb-loose">Enter your credentials to continue</p>
+                    <form id="form-admin-login" class="lms-form">
+                        <div class="form-group">
+                            <label for="admin-username">Username</label>
+                            <input type="text" id="admin-username" required placeholder="Enter username">
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-password">Password</label>
+                            <input type="password" id="admin-password" required placeholder="Enter password">
+                        </div>
+                        <div id="admin-login-error" class="error-msg hidden">Invalid credentials</div>
+                        <button type="submit" class="btn btn-primary btn-block">Login to Dashboard</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ====== VIEW: USER AUTHENTICATION ====== -->
+            <section id="view-user-auth" class="view hidden section-fade-in">
+                <div class="auth-container glassmorphism">
+                    <button class="btn-back" onclick="app.navigate('landing')">← Back</button>
+
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" id="tab-login" onclick="app.toggleAuthTab('login')">Sign
+                            In</button>
+                        <button class="auth-tab" id="tab-signup" onclick="app.toggleAuthTab('signup')">Sign Up</button>
+                    </div>
+
+                    <!-- User Login Form -->
+                    <form id="form-user-login" class="lms-form">
+                        <h3>Welcome Back</h3>
+                        <div class="form-group">
+                            <label for="login-username">Username</label>
+                            <input type="text" id="login-username" required placeholder="Enter username">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required placeholder="Enter password">
+                        </div>
+                        <div id="user-login-error" class="error-msg hidden">Account not found or wrong password</div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                    </form>
+
+                    <!-- User Signup Form -->
+                    <form id="form-user-signup" class="lms-form hidden">
+                        <h3>Create Account</h3>
+                        <div class="form-group">
+                            <label for="signup-fullname">Full Name</label>
+                            <input type="text" id="signup-fullname" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-username">Username</label>
+                            <input type="text" id="signup-username" required placeholder="johndoe123">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" required placeholder="Create a password">
+                        </div>
+                        <div id="user-signup-error" class="error-msg hidden">Username already exists</div>
+                        <div id="user-signup-success" class="success-msg hidden">Account created! Please sign in.</div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ====== VIEW: ADMIN DASHBOARD ====== -->
+            <section id="view-admin-dashboard" class="view hidden section-fade-in">
+                <div class="dashboard-container">
+
+                    <!-- Stats Overview -->
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <h4>Total Books</h4>
+                            <span id="stat-total-books" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Available Books</h4>
+                            <span id="stat-available-books" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Borrowed Books</h4>
+                            <span id="stat-borrowed-books" class="stat-value">0</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <!-- Add Book Section -->
+                        <div class="dashboard-panel glassmorphism">
+                            <h3>Add New Book</h3>
+                            <form id="form-add-book" class="lms-form">
+                                <div class="form-group">
+                                    <label for="book-title">Title</label>
+                                    <input type="text" id="book-title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="book-author">Author</label>
+                                    <input type="text" id="book-author" required>
+                                </div>
+                                <div id="add-book-success" class="success-msg hidden">Book added successfully!</div>
+                                <button type="submit" class="btn btn-primary">Add Book</button>
+                            </form>
+                        </div>
+
+                        <!-- All Books Search & List -->
+                        <div class="dashboard-panel panel-large glassmorphism">
+                            <div class="panel-header">
+                                <h3>Library Inventory</h3>
+                                <div class="search-bar">
+                                    <input type="text" id="search-admin-books" placeholder="Search title or author...">
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="lms-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Title</th>
+                                            <th>Author</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-admin-books">
+                                        <!-- Rendered via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Borrowers List -->
+                    <div class="dashboard-panel full-width glassmorphism mt-loose">
+                        <h3>Active Borrowings</h3>
+                        <div class="table-responsive">
+                            <table class="lms-table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Book ID</th>
+                                        <th>Title</th>
+                                        <th>Borrowed Date</th>
+                                        <th>Due Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-admin-borrowed">
+                                    <!-- Rendered via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ====== VIEW: USER DASHBOARD ====== -->
+            <section id="view-user-dashboard" class="view hidden section-fade-in">
+                <div class="dashboard-container">
+
+                    <div id="user-alerts-container"></div>
+
+                    <div class="dashboard-grid">
+
+                        <!-- My Borrowed Books -->
+                        <div class="dashboard-panel panel-large glassmorphism">
+                            <h3>My Borrowed Books (<span id="user-borrow-count">0</span>/3)</h3>
+                            <div class="table-responsive">
+                                <table class="lms-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Title</th>
+                                            <th>Author</th>
+                                            <th>Due Date</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-user-borrowed">
+                                        <!-- Rendered via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Available Books to Borrow -->
+                        <div class="dashboard-panel panel-large glassmorphism">
+                            <div class="panel-header">
+                                <h3>Available Books</h3>
+                                <div class="search-bar">
+                                    <input type="text" id="search-user-books" placeholder="Search to borrow...">
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="lms-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Title</th>
+                                            <th>Author</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-user-available">
+                                        <!-- Rendered via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-borrow" class="modal hidden">
+        <div class="modal-content glassmorphism">
+            <h3>Borrow Book</h3>
+            <p id="borrow-book-title" class="mb-loose font-bold"></p>
+            <form id="form-borrow-book" class="lms-form">
+                <div class="form-group">
+                    <label for="borrow-days">Borrow duration (Days)</label>
+                    <input type="number" id="borrow-days" min="1" max="30" value="7" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline"
+                        onclick="app.closeModal('modal-borrow')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Confirm Borrow</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
